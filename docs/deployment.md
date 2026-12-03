@@ -18,6 +18,13 @@
 | `EPL_AUTO_PREPARE=1` (환경변수 또는 Streamlit Secrets 최상위 키) | 데이터가 없으면 자동 실행 |
 | 데이터 있음 | 바로 로딩 (manifest 해시 검증) |
 
+## 빠른 배포 링크
+저장소가 공개(public)라 별도 권한 없이 배포할 수 있다. 아래 링크를 열고 GitHub로 로그인하면 저장소·브랜치·파일이 채워진 배포 화면이 열린다(채워지지 않으면 아래 절차대로 직접 입력).
+
+https://share.streamlit.io/deploy?repository=ljw-0108/epl-xt-analysis&branch=claude/affectionate-goodall-6ohzho&mainModule=app.py
+
+배포 화면에서 **App URL**을 `epl-tactical-lab`처럼 정하면 `https://epl-tactical-lab.streamlit.app` 형태의 주소가 된다(이미 쓰이는 이름이면 다른 이름 선택).
+
 ## 배포 절차 (사용자 계정에서 수행)
 1. https://share.streamlit.io 에 GitHub 계정으로 로그인한다. 저장소가 비공개이면 Streamlit에 비공개 저장소 접근 권한을 준다.
 2. **Create app** → Repository `ljw-0108/epl-xt-analysis`, Branch `main`(PR 병합 후; 병합 전 시연은 `claude/affectionate-goodall-6ohzho`), Main file `app.py`.
@@ -38,3 +45,7 @@
 - **저장소 휘발성:** 앱이 잠들었다 깨어나면 파일이 사라질 수 있어 첫 방문 때 다시 준비한다(약 12초 + 다운로드 시간).
 - **그리드 파일 변경:** 배포처가 그리드를 바꾸면 고정 해시와 달라 중단된다. 새 파일을 검토한 뒤에만 `GRID_SHA256`을 갱신한다.
 - **라이선스:** 이벤트 데이터 CC BY 4.0 — 앱 상단·하단과 CSV 안내에 출처 표기가 있다.
+
+## 클린 환경 리허설 (2026-12-03)
+- `git archive HEAD`로 만든 코드 사본(데이터·manifest 없음) + 새 가상환경에 `requirements.txt`만 설치(streamlit 1.68.0, plotly 6.9.0, pandas 2.3.3).
+- `EPL_AUTO_PREPARE=1 streamlit run app.py` → 약 13초 후 대시보드 표시, 페이지 오류 0건. 생성 결과: 380경기, 패스 362,739건, 제외 0건, 세트피스 재개 패스 32,271건.

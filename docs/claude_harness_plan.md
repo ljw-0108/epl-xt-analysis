@@ -109,3 +109,9 @@
 - Tests: chart tests ported to Plotly with the same guarantees (every pass drawn once as a segment and once as a hover point; diverging scale centred on 0; no "-0.00"/"0.00" labels); metric label rename in the open-play test; new UI test for tabs, story text and data-driven glossary. `python -m pytest -q` → 64 passed, 5 skipped.
 - Real data (Playwright): stories read "Arsenal의 기록: 선택한 1경기에서 패스를 329번 시도해 239번 성공했습니다(성공률 73%) … 전진 패스는 28번", xT story 0.76 / +0.94 / −0.18 with top zone 상대 진영의 측면 (0.22); no page errors. Screenshots 01–06 regenerated.
 - Not yet updated: the Word progress report's figures (made before this redesign).
+
+### B9 — Deployment readiness and final report (2026-12-03)
+- Repository is public (`gh api`), so Streamlit Community Cloud needs no extra access. Deploy link and App URL guidance added to `docs/deployment.md`.
+- Clean-environment rehearsal of the pushed code (`91bd8a0`): fresh venv from `requirements.txt` only, no data/manifest, `EPL_AUTO_PREPARE=1` → dashboard after ~13 s, 0 page errors, 380 matches / 362,739 passes / 0 dropped.
+- Blocker (unchanged): the actual deployment needs the owner's Streamlit login; `*.streamlit.app` is not reachable from this session, so the live URL could not be checked here.
+- Final report (Word, template styling, 3 pages) produced outside the repository because it contains the student's name and ID.
